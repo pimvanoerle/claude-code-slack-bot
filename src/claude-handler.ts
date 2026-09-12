@@ -107,9 +107,9 @@ export class ClaudeHandler {
     this.logger.debug('Claude query options', options);
 
     try {
+      options.abortController = abortController || new AbortController();
       for await (const message of query({
         prompt,
-        abortController: abortController || new AbortController(),
         options,
       })) {
         if (message.type === 'system' && message.subtype === 'init') {
